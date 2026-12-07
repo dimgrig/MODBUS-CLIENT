@@ -49,6 +49,7 @@
 
 #include <core-modbus-lib/ModbusClient.h>
 #include <core-widgets-lib/ModbusSettingsUI.h>
+#include <core-widgets-lib/ModbusRegistersViewWidget.h>
 
 //using namespace std;
 
@@ -80,10 +81,6 @@ private slots:
 
     void auth_ok();
     void modbus_read(int serverAddress, QModbusDataUnit mdu);
-
-    void CoilsChanged(bool value);
-    void HoldingRegistersChanged(double value);
-    void StringRegistersChanged(const QString &value);
 private:
     void connect_signal_slot();
     void read_config();
@@ -96,7 +93,6 @@ private:
     void _saveGeometry();
     void restore_geometry();
     void modbus_ui();
-    void clear_modbus_ui();
 
     void test();
 
@@ -104,24 +100,11 @@ private:
 
     Ui::MainWindow *ui;
 
-    //QTimer *timer = new QTimer(this);
-
     ModbusClient *modbus_client = new ModbusClient(this);
     ModbusSettingsUI *modbus_settings_ui = new ModbusSettingsUI(this);
+    ModbusRegistersViewWidget *m_registersView = nullptr;
 
     QTranslator qtLanguageTranslator;
-
-    QGridLayout *gl1 = nullptr;
-    QGridLayout *gl2 = nullptr;
-    QGridLayout *gl3 = nullptr;
-    QGridLayout *gl4 = nullptr;
-
-    std::vector<QCheckBox*> di_v;
-    std::vector<QCheckBox*> coil_v;
-    std::vector<QDoubleSpinBox*> ir_v;
-    std::vector<QDoubleSpinBox*> hr_v;
-    std::vector<QLineEdit*> ir_le_v;
-    std::vector<QLineEdit*> hr_le_v;
 
     std::map<int, std::map<QString, QModbusDataUnit>> _mdum;
 
