@@ -46,7 +46,7 @@ endif()
 option(CORE_SDK_FETCH       "Download Core SDK from GitHub releases" OFF)
 option(MODBUS_CLIENT_DEPLOY "Copy runtime DLLs next to exe (Windows only)" ON)
 
-set(CORE_SDK_VERSION "1.1.0"        CACHE STRING "Core SDK version to fetch")
+set(CORE_SDK_VERSION "1.3.0"        CACHE STRING "Core SDK version to fetch")
 set(CORE_SDK_REPO    "dimgrig/Core" CACHE STRING "GitHub repo with Core releases")
 
 # ── Резолвинг Core SDK (паритет с Saks/cmake/Paths.cmake) ───────

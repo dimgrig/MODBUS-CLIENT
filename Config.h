@@ -1,9 +1,5 @@
-//
-// Created by Dima on 07.03.2021.
-//
-
-#ifndef ASTRA_CONFIG_H
-#define ASTRA_CONFIG_H
+#ifndef CONFIG_H
+#define CONFIG_H
 
 #include <iostream>
 
@@ -103,11 +99,6 @@
 #define COLOR_PaleGreen	    "#98FB98"
 #define COLOR_Violet	    "#EE82EE"
 
-enum InterfaceType {
-    InterfaceType_UART,
-    InterfaceType_ETHERNET
-};
-
 #define cfg Config::instance()
 
 class Config {
@@ -133,11 +124,11 @@ public:
 
     //system
     QString APPLICATION_NAME = "";
-    QString INIT_USER_LEVEL = "Испытатель";
-    QString ORGANIZATION_NAME = "";    
-    QString OS = "WIN";
+    QString ORGANIZATION_NAME = "";
     QString VERSION = "1.0.0";
-
+public:
+    void load_settings();
+    bool save_settings() const;
 private:
     Config();
     Config(const Config&) = delete;
@@ -145,8 +136,8 @@ private:
     ~Config() {
         //std::cout << "Config::~Config()" << std::endl;
     }
+
+    void applyDerived();
 };
 
-//inline Config const cfg;
-
-#endif //ASTRA_CONFIG_H
+#endif //CONFIG_H
